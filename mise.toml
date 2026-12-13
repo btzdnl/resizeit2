@@ -1,0 +1,27 @@
+[tools]
+node = "lts"
+npm = "latest"
+
+[tasks.install]
+description = "Restore dependencies"
+run = "npm install"
+
+[tasks.npm-ci]
+description = "Restore dependencies exactly"
+run = "npm ci"
+
+[tasks.build]
+description = "Run the build command"
+run = "npm run build"
+
+[tasks.lint]
+description = "Run static code analysis checks"
+run = "npm run lint"
+
+[tasks.pack]
+description = "Pack build output for publishing; check README"
+run = "npm run pack"
+
+[tasks.pack-source]
+description = "Pack source (current Git HEAD)"
+run = "npm run pack-source"
