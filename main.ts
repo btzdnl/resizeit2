@@ -73,6 +73,10 @@ function handleWindowCreated(window: browser.windows.Window): void {
       return undefined;
     }
 
+    if (window.type !== "normal") {
+      return;
+    }
+
     const presets = JSON.parse(result[presetsKey] as string) as IPresets;
     const startupPreset = getStartupPreset(presets);
     const newState = startupPreset ? getWindowUpdateInfo(startupPreset) : undefined;
