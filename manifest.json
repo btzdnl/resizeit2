@@ -17,7 +17,7 @@
       "main.js"
     ]
   },
-  
+
   "commands": {
     "preset-1": {
       "suggested_key": {
@@ -45,7 +45,7 @@
       },
       "description": "Switch to preset 3"
     },
-    
+
     "preset-4": {
       "suggested_key": {
         "default": "Alt+4",
@@ -55,7 +55,7 @@
       "description": "Switch to preset 4"
     }
   },
-  
+
   "permissions": [
     "storage"
   ],

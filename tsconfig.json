@@ -5,7 +5,7 @@
     "lib": ["dom", "es2017"],
     "downlevelIteration": true,
     "ignoreDeprecations": "6.0",
-    
+
     "strict": true,
     "noImplicitAny": true,
     "strictNullChecks": true,
