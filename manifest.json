@@ -88,7 +88,12 @@
 
   "browser_specific_settings": {
     "gecko": {
-      "id": "resizeit-2@futuretech.in"
+      "id": "resizeit-2@futuretech.in",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   }
 }
