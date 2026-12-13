@@ -21,6 +21,7 @@
   "homepage": "https://github.com/btzdnl/resizeit2#readme",
   "devDependencies": {
     "@eslint/js": "~10.0.1",
+    "@stylistic/eslint-plugin": "~6.1.0",
     "bootstrap": "~4.6.2",
     "eslint": "~10.17.0",
     "globals": "^17.15.0",

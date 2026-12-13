@@ -2,6 +2,7 @@ import eslint from '@eslint/js';
 import globals from "globals";
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
+import stylistic from '@stylistic/eslint-plugin'
 
 export default defineConfig([
   globalIgnores(["**/web-ext-types.d.ts"]),
@@ -27,15 +28,18 @@ export default defineConfig([
     },
   },
   {
+    plugins: {
+      '@stylistic': stylistic
+    },
     rules: {
-      indent: ["error", 2],
-      "linebreak-style": ["error", "unix"],
+      "@stylistic/indent": ["error", 2],
+      "@stylistic/linebreak-style": ["error", "unix"],
 
-      quotes: ["error", "double", {
+      "@stylistic/quotes": ["error", "double", {
         avoidEscape: true,
       }],
 
-      semi: "error",
+      "@stylistic/semi": "error",
       "sort-keys": "off",
     },
   }
