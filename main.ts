@@ -67,13 +67,14 @@ function handleMessage(message: unknown): void {
 
 // Handle new windows
 function handleWindowCreated(window: browser.windows.Window): void {
-  browser.storage.local.get([presetsKey, handleNewWindowsKey]).then((result) => {
+  browser.storage.local.get([presetsKey, handleNewWindowsKey, handleSpecialWindowsKey]).then((result) => {
     const applyToNewWindows = result[handleNewWindowsKey] as boolean;
+    const applyToSpecialWindows = result[handleSpecialWindowsKey] as boolean;
     if (!applyToNewWindows) {
       return undefined;
     }
 
-    if (window.type !== "normal") {
+    if (window.type !== "normal" && !applyToSpecialWindows) {
       return;
     }
 

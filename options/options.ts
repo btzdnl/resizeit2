@@ -17,6 +17,7 @@ limitations under the License.
 interface ISettings {
   readonly presets: IPresets;
   readonly handleNewWindows: boolean;
+  readonly handleSpecialWindows: boolean;
 }
 
 async function getSettings(): Promise<ISettings> {
@@ -29,8 +30,9 @@ async function getSettings(): Promise<ISettings> {
 
   const presets = JSON.parse(savedPresets) as IPresets;
   const handleNewWindows = !!result[handleNewWindowsKey];
+  const handleSpecialWindows = !!result[handleSpecialWindowsKey];
 
-  return { presets, handleNewWindows };
+  return { presets, handleNewWindows, handleSpecialWindows };
 }
 
 function saveChanges(): void {
@@ -75,9 +77,18 @@ function saveChanges(): void {
       e("handle-new-windows").disabled = false;
     }
 
+    const handleSpecialWindows = haveStartupPreset && handleNewWindows && e("handle-special-windows").checked;
+    if (!handleNewWindows) {
+      e("handle-special-windows").disabled = true;
+      e("handle-special-windows").checked = false;
+    } else {
+      e("handle-special-windows").disabled = false;
+    }
+
     return browser.storage.local.set({
       [presetsKey]: JSON.stringify(settings.presets),
-      [handleNewWindowsKey]: handleNewWindows
+      [handleNewWindowsKey]: handleNewWindows,
+      [handleSpecialWindowsKey]: handleSpecialWindows
     });
   }, () => { /* ignore */ });
 }
@@ -119,7 +130,10 @@ getSettings().then((settings) => {
   const haveStartupPreset = presetNames.some(presetName => settings.presets[presetName].restoreOnStart);
   e("handle-new-windows").checked = haveStartupPreset && settings.handleNewWindows;
   e("handle-new-windows").disabled = !haveStartupPreset;
+  e("handle-special-windows").checked = haveStartupPreset && settings.handleNewWindows && settings.handleSpecialWindows;
+  e("handle-special-windows").disabled = !haveStartupPreset || !settings.handleNewWindows;
 
   e("startup-none").addEventListener("change", saveChanges);
   e("handle-new-windows").addEventListener("change", saveChanges);
+  e("handle-special-windows").addEventListener("change", saveChanges);
 }, () => { /* ignore */ });
